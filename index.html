@@ -37,6 +37,11 @@ mark { background: #FFE58A; }
 footer { padding-top: 20px; padding-bottom: 40px; color: var(--muted);
   font-size: 0.95rem; }
 footer a { color: var(--muted); margin-right: 16px; white-space: nowrap; }
+.features { list-style: none; padding-left: 0; }
+.features li { margin-bottom: 10px; }
+.store-badge { display: inline-block; padding: 8px 16px; border-radius: 999px;
+  background: var(--sand); color: var(--navy); font-weight: 600; }
+.note { color: var(--muted); font-size: 0.95rem; }
 @media (max-width: 480px) { main { padding: 4px 16px 16px; }
   h1 { font-size: 1.6rem; } }
 </style>
@@ -46,8 +51,36 @@ footer a { color: var(--muted); margin-right: 16px; white-space: nowrap; }
 <main>
 <h1>Lofoten Companion</h1>
 <p>The travel app for Lofoten, for independent travellers staying several days: places, hikes, ferries, road messages, the weather and the northern lights, with a day plan that stays on your phone.</p>
-<p>Free, without ads, accounts or tracking. Coming soon to Google Play.</p>
+<p>Free, without ads, accounts or tracking.</p>
+<!-- GOOGLE PLAY LINK: when the store listing is live, replace the <p class="store"> content with
+     <a class="store-badge" href="https://play.google.com/store/apps/details?id=PACKAGE_ID">Get it on Google Play</a>
+     (check Google's badge guidelines before using the official badge image). -->
+<section id="get-the-app" aria-labelledby="get-the-app-title">
+<h2 id="get-the-app-title">Get the app</h2>
+<p class="store"><span class="store-badge">Coming soon to Google Play</span></p>
+</section>
+<section id="features" aria-labelledby="features-title">
+<h2 id="features-title">What it does</h2>
+<ul class="features">
+<li><strong>Places.</strong> Beaches, sights and viewpoints, cafés and restaurants, grocery stores, fuel and EV charging, parking and public toilets, each with its opening hours and what's close by.</li>
+<li><strong>Hikes.</strong> Hikes, including the 11 stages of the Lofoten Long Crossing, with difficulty, distance, climb and, where known, the route on the map.</li>
+<li><strong>Ferries.</strong> Every car ferry, passenger boat and the coastal route serving Lofoten, with departures, cancellations and disruption messages.</li>
+<li><strong>Road messages.</strong> Closures, roadworks and wind warnings from the Norwegian roads authority.</li>
+<li><strong>Weather.</strong> The weather for 23 places across Lofoten, with weather warnings.</li>
+<li><strong>Northern lights.</strong> The chance of northern lights tonight, from the cloud cover and the Kp index.</li>
+<li><strong>Day plan.</strong> Save places, plan them on your travel days and add short notes, with no account: your trip stays on your phone.</li>
+<li><strong>Offline.</strong> The map is part of the app and works without signal, and places, forecasts and ferry times you have loaded stay available, with their age clearly shown.</li>
+</ul>
+</section>
+<!-- SCREENSHOTS: remove the hidden attribute and add one <figure> per image, e.g.
+     <figure><img src="./screenshots/01-map.png" width="270" height="480" alt="…" loading="lazy">
+     <figcaption>…</figcaption></figure>
+     Images must be local files in ./screenshots/, never hot-linked. -->
+<section id="screenshots" aria-labelledby="screenshots-title" hidden>
+<h2 id="screenshots-title">Screenshots</h2>
+</section>
 <p>Questions or a mistake in the app? Write to <a href="mailto:hei@lofotencompanion.com">hei@lofotencompanion.com</a>.</p>
+<p class="note">Lofoten Companion is an independent app, not affiliated with Visit Lofoten or with the organisations whose data it uses.</p>
 </main>
 <footer><a href="./privacy/">Privacy policy</a> <a href="./terms/">Terms of use</a> <a href="./imprint/">Legal notice</a></footer>
 </body>
