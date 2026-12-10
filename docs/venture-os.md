@@ -2,6 +2,10 @@
 
 Newest first. Venture OS sessions add 3-5 lines at the end of a session (date, done, open, package ID) and keep only the latest ~10 entries. The Venture OS morning run reads this file. See "Venture OS" in [AGENTS.md](../AGENTS.md).
 
+## 2026-12-10 - AP-LOF-002 share preview and search basics
+- Done: Open Graph and Twitter card tags on all four pages, `og-image.png` (1200 × 630, made by `tests/make_og_image.py` from the app's 512 px Play Store icon), `robots.txt`, `sitemap.xml`, `tests/check_seo.py`.
+- Open: share texts for privacy and terms are provisional; the meta descriptions of privacy and terms are still cut off mid-word (own package); test a real share preview once merged and live.
+
 ## 2026-12-09 - set up (no package)
 - Done: `AGENTS.md` with the section "Venture OS", this file, `.worktreeinclude`, `.claude/worktrees/` in `.gitignore`.
 - Open: nothing from this change.
