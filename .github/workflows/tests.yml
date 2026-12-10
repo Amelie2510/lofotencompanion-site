@@ -1,0 +1,54 @@
+name: Tests
+
+# Static and mobile checks of index.html on every pull request to main.
+# No secrets. Venture OS decision 2026-12-09 (AP-LOF-015).
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site-tests:
+    name: site-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # Fixed version, so the browser cache key matches the installed browser.
+      PLAYWRIGHT_VERSION: 1.63.0
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Check index.html structure
+        run: python3 tests/check_index.py
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Cache Playwright browsers
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}
+      - name: Install Playwright
+        run: npm install --global "playwright@${PLAYWRIGHT_VERSION}"
+      - name: Install Chromium and its system dependencies
+        run: npx --yes "playwright@${PLAYWRIGHT_VERSION}" install --with-deps chromium
+      - name: Let node find the global Playwright
+        run: echo "NODE_PATH=$(npm root -g)" >> "$GITHUB_ENV"
+      - name: Check mobile view at 360 px
+        run: node tests/check_mobile.js "$RUNNER_TEMP/index-360.png"
+      - name: Upload screenshot
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: index-360
+          path: ${{ runner.temp }}/index-360.png
+          if-no-files-found: ignore
